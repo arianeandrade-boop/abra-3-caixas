@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Escolha 3 caixas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff2f7,#f0ecff);font-family:Arial,sans-serif;color:#45384e;padding:25px 12px}.wrap{max-width:780px;margin:auto;text-align:center}h1{font-size:clamp(30px,6vw,44px);margin-bottom:8px}.sub{color:#806e88}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}.box{aspect-ratio:1;border:0;border-radius:20px;background:white;box-shadow:0 9px 25px #684b7420;font-size:45px;cursor:pointer;transition:.2s}.box:hover{transform:translateY(-4px)}.box.open{font-size:13px;padding:10px;cursor:default;background:#fff}.box.lock{opacity:.35;cursor:not-allowed}.counter{font-weight:bold}.modal{display:none;position:fixed;inset:0;background:#241c2aaa;z-index:5;align-items:center;justify-content:center;padding:20px}.modalbox{max-width:430px;width:100%;background:white;border-radius:25px;padding:35px;text-align:center}.modalbox .icon{font-size:55px}.modalbox button{border:0;background:#5d4668;color:white;border-radius:99px;padding:13px 22px;font-weight:bold;cursor:pointer}.final{display:none;background:white;border-radius:22px;padding:25px;margin-top:20px}@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main class="wrap"><h1>Escolha 3 caixas, Marilinda 🎁</h1><p class="sub">Você pode abrir apenas três. Escolha com sabedoria.</p><div class="counter" id="counter">0 de 3 escolhidas</div><div class="grid" id="grid"></div><div class="final" id="final"><h2>Suas três escolhas são definitivas.</h2><p>Reclamações, trocas e processos contra a Ari não serão aceitos. ❤️</p></div></main>
+<div class="modal" id="modal"><div class="modalbox"><div class="icon" id="icon"></div><h2 id="title"></h2><p id="desc"></p><button id="close">guardar prêmio</button></div></div>
+<script>
+const rewards=[
+["🍫","Chocolate","Você ganhou um chocolate. Finalmente uma escolha sensata."],
+["⚡","Monster liberado","Você pode tomar Monster uma vez. Autorização excepcional concedida pela Ari."],
+["💆‍♀️","Massagem","Você ganhou uma massagem da Ari. Chique."],
+["🎨","Uma tela","Vale uma tela feita pela Ari especialmente pra você."],
+["👋","Um tapa","Parabéns! Você ganhou UM TAPA. Resgate sujeito à disponibilidade da agressora."],
+["🚿","Confissão obrigatória","Você deverá confessar publicamente: “eu não tomo banho”."],
+["💨","Absolutamente nada","Essa caixa continha apenas ar. Meus parabéns."],
+["🍬","Você vai ter que me dar...","...um doce. 🤨 O que você achou que era?"],
+["🥤","Dívida adquirida","Você me deve uma coquinha. Não é prêmio pra você, é pra mim."],
+["🎁","Escolha um presente","Você pode escolher um presente. Aproveite esse raro momento de generosidade da Ari."],
+["📜","Vale um favor","A Ari adquiriu oficialmente um favor da Marilinda™."],
+["⭐","Direito especial","Você ganhou o direito de reclamar por 5 minutos sem eu mandar você calar a boca."]
+];
+let opened=0, pool=[...rewards].sort(()=>Math.random()-.5);const grid=document.getElementById("grid"),modal=document.getElementById("modal");
+for(let i=0;i<12;i++){let b=document.createElement("button");b.className="box";b.textContent="🎁";b.onclick=()=>openBox(b,i);grid.appendChild(b)}
+function openBox(b,i){if(opened>=3||b.classList.contains("open"))return;let r=pool[i];opened++;b.classList.add("open");b.textContent=r[0]+" "+r[1];document.getElementById("icon").textContent=r[0];document.getElementById("title").textContent=r[1];document.getElementById("desc").textContent=r[2];modal.style.display="flex";document.getElementById("counter").textContent=opened+" de 3 escolhidas";if(opened===3){[...document.querySelectorAll(".box")].forEach(x=>{if(!x.classList.contains("open"))x.classList.add("lock")});document.getElementById("final").style.display="block"}}
+document.getElementById("close").onclick=()=>modal.style.display="none";
+</script></body></html>
